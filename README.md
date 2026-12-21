@@ -1,19 +1,16 @@
-# Homebrew tap for Ur
+# yantna/homebrew-tap
 
-Install the [Ur compiler](https://github.com/dek1billiontoken/ur) on macOS or Linux (ARM64 or x86-64).
+Official Homebrew tap for **[Yant](https://github.com/yantna/yant)** (`v2.4.0`) on macOS (`arm64` / `x86_64`) and Linux (`arm64` / `x86_64`).
+
+## Install
 
 ```sh
-brew install dek1billiontoken/tap/ur-lang
-ur --version
-ur init demo
-cd demo
-ur check
-ur run
+brew install yantna/tap/yant
+yant --version
 ```
 
-Native builds and tests require a C compiler. Install Xcode Command Line Tools on macOS or GCC on Linux.
+## Upgrade
 
 ```sh
-brew update
-brew upgrade ur-lang
+brew update && brew upgrade yant
 ```
