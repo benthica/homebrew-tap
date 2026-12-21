@@ -1,0 +1,22 @@
+name: Verify Homebrew installation
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@master
+      - name: Install and test Ur
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          brew install dek1billiontoken/tap/ur-lang
+          ur --version
+          brew test dek1billiontoken/tap/ur-lang
