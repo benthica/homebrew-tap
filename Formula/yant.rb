@@ -1,26 +1,26 @@
 class Yant < Formula
-  desc "AI-native (90/10) systems programming language with capability security, audited C99 crypto, and bounded autonomy"
+  desc "AI-native (90/10) systems programming language compiling to strict ISO C99"
   homepage "https://yantna.github.io/yant/"
-  version "2.5.1"
+  version "2.6.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/yantna/yant/releases/download/v2.5.1/yant-macos-arm64.tar.gz"
-      sha256 "27a8a807be07917feed9fe801c8b674754f0cbe59473db8c94f4525876255f16"
+      url "https://github.com/yantna/yant/releases/download/v2.6.0/yant-macos-arm64.tar.gz"
+      sha256 "bf58c13781dfb28bf2237f1ba5863cb5c3d22c79cebf1d78959a9a9331043fbf"
     else
-      url "https://github.com/yantna/yant/releases/download/v2.5.1/yant-macos-x86_64.tar.gz"
-      sha256 "563909abf4f6f8186836a4cca89b7c72c16ebb118bd789e132c8b4b8c9ed7cc1"
+      url "https://github.com/yantna/yant/releases/download/v2.6.0/yant-macos-x86_64.tar.gz"
+      sha256 "6c0686cf2a479ee4542a755907642787cb3b24e9c3e271701a510c9290b250a0"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/yantna/yant/releases/download/v2.5.1/yant-linux-arm64.tar.gz"
-      sha256 "d51a5b0b73ebb2d5c8c68e0510aa2b5753925be1b484e6371919f5f38f9c50cf"
+      url "https://github.com/yantna/yant/releases/download/v2.6.0/yant-linux-arm64.tar.gz"
+      sha256 "eb9a675904d7fccd3de2c9d4e6984f1fd18d5d63785ba8110682ce260f588f2a"
     else
-      url "https://github.com/yantna/yant/releases/download/v2.5.1/yant-linux-x86_64.tar.gz"
-      sha256 "4b714d353a58cbeb051208aa7642e1a4b66d935b35d0d53e71efc733905c926c"
+      url "https://github.com/yantna/yant/releases/download/v2.6.0/yant-linux-x86_64.tar.gz"
+      sha256 "8ec8bdf612b1294ebcdc8975cf2499bef4616f2d56a5ad6b2802f4885b2ac0e9"
     end
   end
 
@@ -29,6 +29,6 @@ class Yant < Formula
   end
 
   test do
-    assert_match "yant 2.5.1", shell_output("#{bin}/yant --version")
+    assert_match "yant 2.6.0", shell_output("#{bin}/yant --version")
   end
 end
