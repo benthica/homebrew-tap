@@ -12,12 +12,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f
-      - name: Install and test Ur
+      - name: Install and test Yant
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: |
-          brew install dek1billiontoken/tap/ur-lang
-          ur --version
-          brew test dek1billiontoken/tap/ur-lang
+          brew install yantna/tap/yant
+          yant --version
+          brew test yantna/tap/yant
 
