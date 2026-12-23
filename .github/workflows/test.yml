@@ -17,7 +17,7 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: "1"
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: |
-          brew install yantna/tap/yant
+          brew install benthica/tap/yant
           yant --version
-          brew test yantna/tap/yant
+          brew test benthica/tap/yant
 
