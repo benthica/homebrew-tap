@@ -1,16 +1,16 @@
-# yantna/homebrew-tap
+# __ORG_ISURUSNA__/homebrew-tap
 
-Official Homebrew tap for **[Yant](https://github.com/yantna/yant)** (`v2.7.0`) on macOS (`arm64` / `x86_64`) and Linux (`arm64` / `x86_64`).
+Official Homebrew tap for **[Isurus](https://github.com/__ORG_ISURUSNA__/isurus)** (`v2.7.0`) on macOS (`arm64` / `x86_64`) and Linux (`arm64` / `x86_64`).
 
 ## Install
 
 ```sh
-brew install yantna/tap/yant
-yant --version
+brew install __ORG_ISURUSNA__/tap/isurus
+isurus --version
 ```
 
 ## Upgrade
 
 ```sh
-brew update && brew upgrade yant
+brew update && brew upgrade isurus
 ```
