@@ -1,26 +1,30 @@
 class Isurus < Formula
-  desc "AI-native (90/10) systems programming language compiling to strict ISO C99"
+  desc "Systems language compiler with capability checks, contracts, and C99 codegen"
   homepage "https://benthica.github.io/isurus/"
-  version "2.7.0"
+  version "3.2.0"
   license "MIT"
 
   on_macos do
-    if Hardware::CPU.arm?
+    on_arm do
       url "https://github.com/benthica/isurus/releases/download/v#{version}/isurus-macos-arm64.tar.gz"
-      sha256 "2810e1c22732a1cc26c63c7abf9aa1d77999e3a1cc124e02f2b929b0b63e77de"
-    else
+      sha256 "38920312c71d711a8022eed40bdde3dfb07c6a674d8ffa4bae82566292e249bf"
+    end
+
+    on_intel do
       url "https://github.com/benthica/isurus/releases/download/v#{version}/isurus-macos-x86_64.tar.gz"
-      sha256 "45aa8fb5f6da6c4979b478e5c32fa0940861d9530302c447c93305aec2c2e97f"
+      sha256 "ad17c33928c8aba69b047d480514f822b55d558ff7d26ba8fbc91e8620a45a89"
     end
   end
 
   on_linux do
-    if Hardware::CPU.arm?
+    on_arm do
       url "https://github.com/benthica/isurus/releases/download/v#{version}/isurus-linux-arm64.tar.gz"
-      sha256 "9cd1b3d42c3609c647e697033eeead9b9aac2cb7d76ea139e5348500c840ce39"
-    else
+      sha256 "6a60be2d431ead1d5e1d9347715dcd48dfd76f27e32a9b962a21612c432b8c23"
+    end
+
+    on_intel do
       url "https://github.com/benthica/isurus/releases/download/v#{version}/isurus-linux-x86_64.tar.gz"
-      sha256 "6a2526eb8b2e7ed215c933d5e7d5712afd2f69489f0906801c2e4017c4a0c283"
+      sha256 "0624078b2c71bff6c5a55bff1f346ee45abc4865ab1d0817baf7cb7d9d4a9b75"
     end
   end
 
@@ -29,6 +33,6 @@ class Isurus < Formula
   end
 
   test do
-    assert_match "isurus #{version}", shell_output("#{bin}/isurus --version")
+    assert_match version.to_s, shell_output("#{bin}/isurus --version")
   end
 end

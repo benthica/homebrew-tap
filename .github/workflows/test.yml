@@ -12,12 +12,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f
-      - name: Install and test Yant
+      - name: Install and test Isurus
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: |
-          brew install benthica/tap/yant
-          yant --version
-          brew test benthica/tap/yant
-
+          brew install benthica/tap/isurus
+          brew test benthica/tap/isurus
+          expected=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$(brew --repository benthica/tap)/Formula/isurus.rb")
+          isurus --version | grep -F "isurus $expected "
+          printf 'mod hello\n\npub fn main() uses [IO] {\n    print("hello")\n}\n' > hello.isr
+          test "$(isurus run hello.isr)" = "hello"
