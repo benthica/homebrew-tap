@@ -1,14 +1,47 @@
 name: Verify Homebrew installation
-on: [push, workflow_dispatch]
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Formula/**'
+  workflow_dispatch:
+    inputs:
+      include_macos:
+        description: 'Also verify on macos-14 (10x billing)'
+        type: boolean
+        default: false
+
 permissions:
   contents: read
+
+concurrency:
+  group: homebrew-tap-test-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  install:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
-    runs-on: ${{ matrix.os }}
+  install-linux:
+    name: Verify Homebrew formula (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f
+      - name: Install and test Isurus
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          brew install benthica/tap/isurus
+          brew test benthica/tap/isurus
+          expected=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$(brew --repository benthica/tap)/Formula/isurus.rb")
+          isurus --version | grep -F "isurus $expected "
+          printf 'mod hello\n\npub fn main() uses [IO] {\n    print("hello")\n}\n' > hello.isr
+          test "$(isurus run hello.isr)" = "hello"
+
+  install-macos:
+    name: Verify Homebrew formula (macOS ARM64)
+    if: github.event_name == 'workflow_dispatch' && inputs.include_macos
+    runs-on: macos-14
     timeout-minutes: 15
     steps:
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f
