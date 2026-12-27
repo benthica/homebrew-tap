@@ -1,30 +1,30 @@
 class Isurus < Formula
   desc "Systems language compiler with capability checks, contracts, and C99 codegen"
   homepage "https://benthica.github.io/isurus/"
-  version "3.2.0"
+  version "3.3.1"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/benthica/isurus/releases/download/v#{version}/isurus-macos-arm64.tar.gz"
-      sha256 "38920312c71d711a8022eed40bdde3dfb07c6a674d8ffa4bae82566292e249bf"
+      sha256 "e0963aea9d0873b2ab0fdd77b53fd6b234293b72e4959be9f40bca34b0f6a3e6"
     end
 
     on_intel do
       url "https://github.com/benthica/isurus/releases/download/v#{version}/isurus-macos-x86_64.tar.gz"
-      sha256 "ad17c33928c8aba69b047d480514f822b55d558ff7d26ba8fbc91e8620a45a89"
+      sha256 "7bc6477de3c9ff7badc6ae00df55ef41db017826e24c644d99cb09469e2656ce"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/benthica/isurus/releases/download/v#{version}/isurus-linux-arm64.tar.gz"
-      sha256 "6a60be2d431ead1d5e1d9347715dcd48dfd76f27e32a9b962a21612c432b8c23"
+      sha256 "282a4d0ec649733e6b15eee768560cf0cecbbad88b1fcd206d4cabd6ae2ecb46"
     end
 
     on_intel do
       url "https://github.com/benthica/isurus/releases/download/v#{version}/isurus-linux-x86_64.tar.gz"
-      sha256 "0624078b2c71bff6c5a55bff1f346ee45abc4865ab1d0817baf7cb7d9d4a9b75"
+      sha256 "eab91fadc9cca2ebbecd9af9f145728a10d40103622b785e5cf576be2d70d4c7"
     end
   end
 
