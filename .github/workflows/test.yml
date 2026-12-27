@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       include_macos:
-        description: 'Also verify on macos-14 (10x billing)'
+        description: 'Also verify on macos-15 (10x billing)'
         type: boolean
         default: false
 
@@ -41,7 +41,7 @@ jobs:
   install-macos:
     name: Verify Homebrew formula (macOS ARM64)
     if: github.event_name == 'workflow_dispatch' && inputs.include_macos
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 15
     steps:
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f
