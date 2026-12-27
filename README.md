@@ -4,7 +4,7 @@
 
 # benthica/homebrew-tap
 
-Official Homebrew tap for **[Isurus](https://github.com/benthica/isurus)** (`v3.4.0`) on macOS (`arm64` / `x86_64`) and Linux (`arm64` / `x86_64`).
+Official Homebrew tap for **[Isurus](https://github.com/benthica/isurus)** (`v3.5.0`) on macOS (`arm64` / `x86_64`) and Linux (`arm64` / `x86_64`).
 
 ## Install
 
